@@ -1,2 +1,7 @@
 data/
 *.dat
+
+.venv/
+__pycache__/
+*.pyc
+qpcr_pipeline_output/
