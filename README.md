@@ -9,8 +9,26 @@ enhancer-reporter assays (activity = RNA / DNA per construct replicate).
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt        # CLI/notebook use
+pip install -r requirements-gui.txt    # + the interactive GUI (adds streamlit)
 ```
+
+## GUI
+
+```bash
+streamlit run qpcr_pipeline/app.py
+```
+
+Opens in your browser. Upload the raw instrument Excel export in the
+sidebar, attach your experimental design (sample sheet upload or
+naming-convention inference), then work through tabs for Raw Ct QC, ΔCt,
+ΔΔCt, DNA/RNA activity, and standard-curve efficiency — each with live
+tables, plots, and Excel/PNG download buttons. No file on hand? Generate
+`examples/demo_qpcr_run.xlsx` (see **Demo / self-test** below) and upload
+that.
+
+The sections below describe the same analyses via the CLI/Python API, which
+the GUI is a thin layer over — useful for scripting or notebook use.
 
 ## 1. Load the raw file
 
@@ -157,6 +175,7 @@ qpcr_pipeline/
   analysis.py  Ct->quantity, delta-Ct, delta-delta-Ct, DNA/RNA activity, log2 stats, condition comparison
   plotting.py  activity bar / replicate strip plots
   pipeline.py  CLI: load -> menu of analyses -> Excel + plot export
+  app.py       Streamlit GUI: same analyses, browser-based, upload -> tables/plots/downloads
 examples/make_demo_data.py   synthetic instrument export + sample sheet generator
-tests/                       pytest coverage for io/design/analysis
+tests/                       pytest coverage for io/design/analysis/app (app tests use streamlit's AppTest)
 ```
