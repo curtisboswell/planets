@@ -10,11 +10,18 @@ standard-curve efficiency) with live tables and plots.
 from __future__ import annotations
 
 import io as _stdlib_io
+import sys
 import tempfile
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+
+# `streamlit run` puts this file's own directory on sys.path (not the repo
+# root), so the package import below fails unless we add the parent
+# ourselves - this makes `streamlit run qpcr_pipeline/app.py` work from any
+# cwd without requiring PYTHONPATH to be set manually.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from qpcr_pipeline import analysis, design, io, plotting
 
